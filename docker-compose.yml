@@ -9,14 +9,14 @@ services:
       - "80:80"
     restart: always
     depends_on:
-      - leosonjoy10/notes-app
+      - django_app
     networks:
       - notes-app-nw
 
-  leosonjoy10/notes-app:
+  django_app:
     build:
       context: .
-    image: leosonjoy10/notes-app
+    image: django_app
     container_name: "django_cont"
     ports:
       - "8000:8000"
