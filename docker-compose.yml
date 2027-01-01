@@ -14,13 +14,11 @@ services:
       - notes-app-nw
 
   django_app:
-    # build:                 # <-- পরিবর্তন ১: লোকাল বিল্ড বন্ধ করা হয়েছে
-    #   context: .           # <-- (Docker Hub থেকে ইমেজ পুল হবে)
-    # image: django_app      # <-- পরিবর্তন ২: আগের লোকাল ইমেজ নাম
-    image: leosonjoy10/notes-app:latest
+    build:
+      context: .
+    image: django_app
     container_name: "django_cont"
     ports:
-      # - "8000:8000"        # <-- পরিবর্তন ৩: আগের পোর্ট ম্যাপিং
       - "8000:8000"
     command: sh -c "python manage.py migrate --noinput && gunicorn notesapp.wsgi --bind 0.0.0.0:8000"
     env_file:
