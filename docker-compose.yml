@@ -9,9 +9,9 @@ services:
       - "80:80"
     restart: always
     depends_on:
-      - django_app
+      0:django_app
     networks:
-      - notes-app-nw
+      0:notes-app-nw
 
   django_app:
     
